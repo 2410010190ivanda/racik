@@ -1,8 +1,8 @@
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { WARNA } from '@/constants/warna';
 
-export default function KartuResep({ resep }) {
+export default function KartuResep({ resep, tersimpan, onTekanSimpan }) {
   const totalWaktu = resep.prepTimeMinutes + resep.cookTimeMinutes;
   const isEasy = resep.difficulty === 'Easy';
 
@@ -14,6 +14,17 @@ export default function KartuResep({ resep }) {
           style={styles.gambar}
           resizeMode="cover"
         />
+        <Pressable
+          style={styles.tombolSimpan}
+          onPress={onTekanSimpan}
+          hitSlop={8}
+        >
+          <Ionicons
+            name={tersimpan ? 'bookmark' : 'bookmark-outline'}
+            size={20}
+            color={tersimpan ? WARNA.utama : WARNA.teksRedup}
+          />
+        </Pressable>
         <View style={isEasy ? styles.badgeEasy : styles.badgeMedium}>
           <Text style={isEasy ? styles.teksEasy : styles.teksMedium}>
             {resep.difficulty}
@@ -62,6 +73,18 @@ const styles = StyleSheet.create({
   gambar: {
     width: '100%',
     aspectRatio: 1,
+  },
+  tombolSimpan: {
+    position: 'absolute',
+    top: 8,
+    left: 8,
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: WARNA.kartu,
+    alignItems: 'center',
+    justifyContent: 'center',
+    boxShadow: '0px 1px 4px rgba(0, 0, 0, 0.12)',
   },
   badgeEasy: {
     position: 'absolute',
